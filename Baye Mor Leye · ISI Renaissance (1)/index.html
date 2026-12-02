@@ -1,0 +1,657 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Baye Mor Leye · ISI Renaissance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
+<style>
+/* Concept : site de campagne sur fond bleu nuit, portrait en arche comme sur l'affiche, bandeaux bleus, typographie condensée Anton pour les titres. */
+:root{
+  --bg:#F2F6FF; --surface:#FFFFFF; --surface2:#E6EEFF; --ink:#0A2260; --muted:#43557F; --line:#CBD8F5;
+  --blue:#1D4FAE; --sky:#6FA3FF; --accent:#1D4FAE; --accent-ink:#FFFFFF; --gold:#E9B949;
+  --hero:#0A2260; --hero2:#071845; --on-hero:#FFFFFF; --on-hero-muted:#BBD2FF;
+  --f-display:'Anton','Impact','Arial Narrow',sans-serif; --f-body:'Barlow','Segoe UI',Arial,sans-serif;
+  --shadow:0 18px 40px rgba(10,34,96,.14);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#071538; --surface:#0D2358; --surface2:#112B6A; --ink:#EAF1FF; --muted:#A9BEE8; --line:#22397A;
+  --accent:#6FA3FF; --accent-ink:#071538; --hero:#0A2260; --hero2:#050F2B; --shadow:0 18px 40px rgba(0,0,0,.4); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#071538; --surface:#0D2358; --surface2:#112B6A; --ink:#EAF1FF; --muted:#A9BEE8; --line:#22397A;
+  --accent:#6FA3FF; --accent-ink:#071538; --hero:#0A2260; --hero2:#050F2B; --shadow:0 18px 40px rgba(0,0,0,.4); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.6;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.display{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:1.04;letter-spacing:.01em}
+section{padding-block:clamp(64px,9vw,112px)}
+.lead{font-size:clamp(19px,2vw,22px);color:var(--muted);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:16px;letter-spacing:.04em;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn-primary{background:#fff;color:#0A2260}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
+.btn-solid{background:var(--accent);color:var(--accent-ink)}
+.btn-line{border-color:var(--accent);color:var(--accent);background:transparent}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--hero2)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--hero2);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{width:44px;height:44px;border-radius:10px;background:#fff;object-fit:contain}
+.brand b{font-family:var(--f-display);font-weight:400;font-size:20px;letter-spacing:.04em;text-transform:uppercase;line-height:1.05}
+.brand small{display:block;font-family:var(--f-body);font-size:11px;letter-spacing:.24em;color:var(--on-hero-muted);font-weight:600}
+nav.menu{display:flex;gap:4px;align-items:center}
+nav.menu a{color:#DCE8FF;text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:8px;letter-spacing:.02em}
+nav.menu a:hover{background:rgba(255,255,255,.1)}
+nav.menu a.cta{background:var(--sky);color:#06163F;margin-left:6px}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;width:44px;height:44px;cursor:pointer;font-size:20px}
+.themebtn{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;height:40px;padding:0 12px;cursor:pointer;font-family:inherit;font-weight:600;font-size:13px;letter-spacing:.08em}
+@media(max-width:980px){
+  .burger{display:inline-flex;align-items:center;justify-content:center}
+  nav.menu{position:absolute;left:0;right:0;top:68px;background:var(--hero2);flex-direction:column;align-items:stretch;padding:10px max(20px,env(safe-area-inset-left,0px)) 18px;display:none;border-bottom:1px solid rgba(255,255,255,.1)}
+  nav.menu.open{display:flex}
+  nav.menu a{padding:13px 10px;font-size:17px}
+  nav.menu a.cta{margin:8px 0 0;text-align:center}
+}
+
+/* hero */
+.hero{background:radial-gradient(1000px 600px at 78% 30%,#1D4FAE55,transparent 60%),linear-gradient(180deg,var(--hero),var(--hero2));color:var(--on-hero);position:relative;overflow:hidden;padding-block:clamp(40px,6vw,80px) 0}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,64px);align-items:end}
+.hero-copy{padding-bottom:clamp(40px,6vw,80px);align-self:center}
+.hero .tag{display:inline-flex;gap:12px;align-items:center;font-weight:700;letter-spacing:.28em;font-size:13px;color:var(--on-hero-muted);text-transform:uppercase}
+.hero .tag i{width:48px;height:3px;background:var(--sky);display:block}
+.hero h1{font-size:clamp(58px,11vw,148px);margin-top:18px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.w i{display:inline-block;font-style:normal;animation:up 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes up{from{transform:translateY(108%)}}
+.hero .role{font-size:clamp(16px,2vw,22px);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#CFDFFF;margin-top:14px}
+.hero .quote{font-style:italic;font-weight:500;font-size:clamp(20px,2.6vw,30px);line-height:1.35;color:#E3EDFF;margin-top:22px;max-width:30ch}
+.hero .date{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:26px;font-weight:600;color:var(--on-hero-muted)}
+.hero .date b{color:#fff;font-weight:700}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.arch{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:3/4.1;border-radius:999px 999px 0 0;overflow:hidden;background:#12348a;box-shadow:0 -10px 60px rgba(111,163,255,.25)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:saturate(.92) contrast(1.04)}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(7,24,69,.55))}
+.logo-chip{position:absolute;left:clamp(0px,2vw,16px);top:18%;width:clamp(86px,12vw,128px);background:#fff;border-radius:18px;padding:6px;box-shadow:var(--shadow);transform:rotate(-4deg);z-index:2}
+.logo-chip img{border-radius:12px}
+.ribbon{background:var(--blue);color:#fff;margin-top:0}
+.ribbon .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:18px;font-weight:700;letter-spacing:.2em;font-size:14px;text-transform:uppercase}
+.ribbon em{font-style:italic;letter-spacing:.02em;text-transform:none;font-weight:600;font-size:17px}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}.arch{width:min(86%,400px)}.logo-chip{top:12%}}
+
+/* profil */
+.profil .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.photo-frame{position:relative}
+.photo-frame img{border-radius:22px;box-shadow:var(--shadow);width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 30%}
+.photo-frame .badge{position:absolute;right:-10px;bottom:-18px;background:var(--blue);color:#fff;padding:14px 20px;border-radius:14px;font-weight:700;font-size:15px;line-height:1.3;box-shadow:var(--shadow);max-width:240px}
+.profil h2,.sec-title{font-size:clamp(38px,6vw,68px);margin-top:12px}
+.profil p{margin:20px 0 0;color:var(--ink)}
+.profil p.big{font-size:clamp(21px,2.3vw,26px);line-height:1.5;font-weight:500}
+.sign{margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sign q{font-style:italic;color:var(--muted);quotes:"« " " »"}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{border:1px solid var(--line);background:var(--surface);padding:8px 16px;border-radius:999px;font-weight:600;font-size:15px}
+@media(max-width:860px){.profil .grid{grid-template-columns:1fr}.photo-frame .badge{right:8px}}
+
+/* parcours */
+.parcours{background:var(--surface2)}
+.tl{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.tl li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 24px 26px;position:relative}
+.tl li::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:22px;width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--f-display);display:grid;place-items:center;font-size:19px}
+.tl .what{font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:10px}
+.tl .where{font-family:var(--f-display);text-transform:uppercase;font-size:26px;line-height:1.1;margin-top:8px}
+.tl .org{margin-top:6px;color:var(--muted);font-size:16px}
+.tl li.now{background:var(--blue);color:#fff;border-color:transparent}
+.tl li.now .what{color:#BBD2FF}.tl li.now .org{color:#DCE8FF}
+@media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tl{grid-template-columns:1fr}}
+.band-photo{margin-top:52px;position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.band-photo img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 30%}
+.band-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 28px 22px;background:linear-gradient(transparent,rgba(5,15,43,.88));color:#fff;font-style:italic;font-size:clamp(17px,2vw,24px);font-weight:500}
+@media(max-width:600px){.band-photo img{aspect-ratio:4/3}}
+
+/* vision */
+.vision{background:linear-gradient(180deg,var(--hero),var(--hero2));color:var(--on-hero)}
+.vision .eyebrow{color:var(--sky)}
+.vision .lead{color:var(--on-hero-muted)}
+.vision-head{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,64px);align-items:end}
+.vision .sec-title em{font-style:normal;color:var(--sky)}
+.vision-head img{border-radius:20px;aspect-ratio:16/10;object-fit:cover;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
+.pillar{border-top:4px solid var(--sky);background:rgba(255,255,255,.06);border-radius:0 0 18px 18px;padding:26px 26px 30px}
+.pillar h3{font-family:var(--f-display);font-weight:400;font-size:44px;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.pillar p{color:#D5E3FF;margin:14px 0 0;font-size:17px}
+.pillar ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:#fff;font-size:16px}
+.pillar li{display:flex;gap:10px}.pillar li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky);margin-top:10px;flex:none}
+.mission{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mission div{border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:26px}
+.mission h4{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--sky);font-weight:700}
+.mission p{margin:10px 0 0;color:#E3EDFF}
+.slogan{margin-top:56px;text-align:center;font-family:var(--f-display);text-transform:uppercase;font-size:clamp(28px,5vw,58px);line-height:1.12;letter-spacing:.01em}
+.slogan span{color:var(--sky)}
+@media(max-width:900px){.vision-head,.pillars,.mission{grid-template-columns:1fr}}
+
+/* programme */
+.prog-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+.ambitions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.amb{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.amb b{display:block;font-family:var(--f-display);font-weight:400;font-size:24px;text-transform:uppercase;line-height:1.1}
+.amb span{display:block;color:var(--muted);font-size:16px;margin-top:6px}
+.amb small{display:block;margin-top:10px;font-weight:700;color:var(--accent);letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+@media(max-width:800px){.ambitions{grid-template-columns:1fr}}
+.axes{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;margin-top:44px;align-items:start}
+.tabs{display:grid;gap:8px;position:sticky;top:90px}
+.tab{display:flex;gap:14px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:12px 14px;border-radius:14px;cursor:pointer;font-family:inherit;font-size:16px;font-weight:600;line-height:1.25;transition:background .2s,border-color .2s}
+.tab .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-family:var(--f-display);font-size:17px;color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tab[aria-selected="true"] .n{background:#fff;color:var(--blue)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.5vw,40px);box-shadow:var(--shadow);min-width:0}
+.panel .kicker{font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.panel h3{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,46px);line-height:1.08;margin-top:8px}
+.panel .obj{margin:16px 0 0;color:var(--muted);font-size:18px}
+.panel h4{margin-top:30px;font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.pil{margin-top:16px}
+.pil h5{margin:0;font-size:18px;font-weight:700}
+.pil ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;color:var(--ink);font-size:16.5px}
+.pil li::marker{color:var(--accent)}
+.flag{margin-top:28px;background:var(--blue);color:#fff;border-radius:16px;padding:20px 22px}
+.flag b{display:block;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#BBD2FF}
+.flag strong{display:block;font-family:var(--f-display);font-weight:400;font-size:26px;text-transform:uppercase;margin-top:6px;line-height:1.1}
+.flag p{margin:8px 0 0;color:#E6EEFF;font-size:16.5px}
+.res{margin-top:12px;padding:0;list-style:none;display:grid;gap:8px;font-size:16.5px}
+.res li{display:flex;gap:10px}.res li::before{content:"✓";color:var(--accent);font-weight:800;flex:none}
+.tbl{margin-top:14px;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;min-width:520px;font-size:15.5px}
+.tbl th,.tbl td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--surface2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+@media(max-width:960px){
+  .axes{grid-template-columns:1fr}
+  .tabs{position:static;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+  .tab{scroll-snap-align:start}
+}
+
+/* temps forts */
+.forts{background:var(--surface2)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:44px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.card .when{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:25px;line-height:1.1}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.card.star{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card.star .when{color:#BBD2FF}.card.star p{color:#DCE8FF}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+
+/* engagements */
+.eng-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:44px}
+.reformes{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.reformes li{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.reformes .no{width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;font-family:var(--f-display);font-size:22px;display:grid;place-items:center}
+.reformes b{display:block;font-size:17px}
+.reformes span{color:var(--muted);font-size:15.5px;line-height:1.45;display:block;margin-top:2px}
+.trans{background:var(--hero);color:#fff;border-radius:24px;padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;gap:18px}
+.trans h3{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4.4vw,52px);line-height:1.05}
+.trans h3 span{color:var(--sky)}
+.trans p{margin:0;color:#D5E3FF}
+.trans ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.trans li{display:flex;gap:10px;color:#fff}.trans li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky);margin-top:11px;flex:none}
+@media(max-width:900px){.eng-grid{grid-template-columns:1fr}}
+
+/* media */
+.media{background:linear-gradient(180deg,var(--hero),var(--hero2));color:#fff}
+.media .eyebrow{color:var(--sky)}
+.phone{background:#000;border-radius:34px;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.15)}
+.phone video{width:100%;border-radius:26px;aspect-ratio:9/16;background:#050F2B;object-fit:cover}
+.media p{color:var(--on-hero-muted)}
+.gal-title{margin-top:72px;font-size:clamp(30px,4vw,48px)}
+.gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:26px}
+.gallery button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+.gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:7/10;transition:transform .35s}
+.gallery button:hover img{transform:scale(1.04)}
+.gallery .wide{grid-column:span 6}
+.gallery .wide img{aspect-ratio:auto}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery .wide{grid-column:span 3}}
+@media(max-width:520px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery .wide{grid-column:span 2}}
+dialog.lb{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh;color:#fff}
+dialog.lb::backdrop{background:rgba(3,10,30,.88)}
+dialog.lb img{max-width:96vw;max-height:88vh;border-radius:12px;margin-inline:auto}
+dialog.lb button{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:16px;background:#fff;color:#0A2260;border:0;border-radius:999px;width:44px;height:44px;font-size:22px;cursor:pointer;font-weight:700}
+
+/* vote */
+.vote{background:var(--blue);color:#fff;text-align:center;padding-block:clamp(72px,10vw,120px)}
+.vote .eyebrow{color:#CFE0FF}
+.vote h2{font-size:clamp(52px,12vw,150px);line-height:1;margin-top:14px}
+.vote h2 span{color:#CFE0FF;display:block;font-size:.5em;letter-spacing:.2em;margin-bottom:6px}
+.vote p{max-width:52ch;margin:22px auto 0;color:#E6EEFF;font-size:clamp(18px,2vw,22px)}
+.vote .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.vote .logo{width:140px;margin:0 auto 22px;background:#fff;border-radius:22px;padding:8px;box-shadow:0 18px 40px rgba(5,18,60,.4)}
+.vote .logo img{border-radius:16px}
+footer{background:var(--hero2);color:#BBD2FF;padding-block:34px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#fff;color:#0A2260;padding:12px 22px;border-radius:999px;font-weight:700;box-shadow:var(--shadow);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* animations */
+.progress{position:fixed;left:0;right:0;top:calc(68px + env(safe-area-inset-top,0px));height:3px;z-index:55;background:transparent;pointer-events:none}
+.progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--sky),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
+header.top{transition:box-shadow .3s,background .3s}
+header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.35)}
+nav.menu a.on:not(.cta){background:rgba(255,255,255,.14);color:#fff}
+.pre{opacity:0;transform:translateY(34px) scale(.985)}
+.pre.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
+.arch-wrap{isolation:isolate}
+.arch-wrap::before{content:"";position:absolute;inset:6% -6% 0;border-radius:999px 999px 0 0;border:2px dashed rgba(111,163,255,.35);animation:pulse 5s ease-in-out infinite}
+.arch-wrap::after{content:"";position:absolute;left:50%;top:30%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(111,163,255,.32),transparent 62%);animation:glow 6s ease-in-out infinite;z-index:-1}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.045);opacity:1}}
+@keyframes glow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+.arch img{animation:zoomin 1.8s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
+@keyframes zoomin{from{transform:scale(1.14)}to{transform:scale(1)}}
+.logo-chip{animation:floaty 5s ease-in-out infinite,pop .9s .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes pop{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+.arch{animation:archin 1.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes archin{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.marquee{background:var(--blue);color:#fff;overflow:hidden;white-space:nowrap;padding-block:16px;border-block:1px solid rgba(255,255,255,.18)}
+.marquee .track{display:inline-flex;animation:slide 32s linear infinite}
+.marquee span{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(20px,3vw,30px);letter-spacing:.06em;padding-inline:22px;display:inline-flex;align-items:center;gap:44px}
+.marquee span::after{content:"✦";color:var(--sky);font-size:.7em}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.tl li,.pillar,.card,.amb,.reformes li,.mission div{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.tl li:hover,.card:hover,.amb:hover,.reformes li:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--accent)}
+.pillar:hover{transform:translateY(-6px);background:rgba(255,255,255,.1)}
+.tl li::before{transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.tl li:hover::before{transform:scale(1.2) rotate(-8deg)}
+.panel.swap{animation:swap .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.panel .pil,.panel .flag,.panel .res li{animation:swap .6s cubic-bezier(.2,.7,.2,1) both}
+.slogan span{background:linear-gradient(var(--sky),var(--sky)) 0 100%/0 4px no-repeat;transition:background-size .9s cubic-bezier(.2,.7,.2,1) .4s;padding-bottom:4px}
+.slogan.in span{background-size:100% 4px}
+.sec-title{position:relative}
+.vote .logo{position:relative}
+.vote .logo::before,.vote .logo::after{content:"";position:absolute;inset:-6px;border-radius:28px;border:2px solid rgba(255,255,255,.55);animation:ring 3s ease-out infinite}
+.vote .logo::after{animation-delay:1.5s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.btn-primary,.btn-solid{position:relative;overflow:hidden}
+.btn-primary::after,.btn-solid::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:140%}}
+.wa{margin:54px auto 0;max-width:860px;background:#fff;color:#0A2260;border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:clamp(20px,4vw,44px);align-items:center;text-align:left;box-shadow:0 26px 60px rgba(5,18,60,.45)}
+.wa img{border-radius:18px;width:100%;box-shadow:0 8px 24px rgba(10,34,96,.2)}
+.wa h3{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.4vw,46px);line-height:1.05}
+.wa h3 span{color:#1FA855}
+.wa p{margin:12px 0 0;color:#43557F;font-size:18px}
+.btn-wa{background:#25D366;color:#06301A;margin-top:22px;box-shadow:0 10px 24px rgba(37,211,102,.4)}
+.btn-wa:hover{background:#2EE074}
+@media(max-width:640px){.wa{grid-template-columns:1fr;text-align:center}.wa img{max-width:260px;margin-inline:auto}}
+.videos{display:grid;grid-template-columns:minmax(0,300px) minmax(0,300px) 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:34px}
+.videos figcaption{margin-top:14px;text-align:center;font-weight:700;letter-spacing:.14em;font-size:13px;text-transform:uppercase;color:var(--on-hero-muted)}
+.videos .txt{min-width:0}
+@media(max-width:1020px){.videos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.videos .txt{grid-column:1/-1}}
+@media(max-width:640px){.videos{grid-template-columns:1fr}.videos figure{max-width:320px;margin-inline:auto;width:100%}}
+@keyframes rise{from{transform:translateY(18px)}to{transform:none}}
+.hero-copy>*{animation:rise .7s both}.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}.hero-copy>*:nth-child(4){animation-delay:.24s}
+</style>
+
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<header class="top" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#accueil" aria-label="Accueil"><img src="media/logo.jpg" alt="Logo ISI Renaissance"><span><b>ISI Renaissance</b><small>BAYE MOR LEYE · AMEA</small></span></a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="#profil">Profil</a><a href="#parcours">Parcours</a><a href="#vision">Vision</a><a href="#programme">Programme</a><a href="#temps-forts">Temps forts</a><a href="#engagements">Engagements</a><a href="#galerie">Médias</a>
+      <a class="cta" href="#vote">Voter</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ACCUEIL -->
+<div class="hero" id="accueil">
+  <div class="wrap grid">
+    <div class="hero-copy">
+      <span class="tag"><i></i>Élections de l’AMEA · Décembre 2026</span>
+      <h1 class="display"><span class="w"><i style="--d:.15s">Baye</i></span> <span class="w"><i style="--d:.3s">Mor</i></span> <span class="w"><i style="--d:.45s;color:var(--sky)">Leye</i></span></h1>
+      <div class="role">Candidat à la présidence de l’AMEA</div>
+      <p class="quote">« Réveiller les ambitions, cultiver l’excellence, révéler les talents. »</p>
+      <div class="date"><span>Liste <b>ISI Renaissance</b></span><span>Programme <b>ISI ÉMERGENCE</b></span><span>Mandat de <b>2 ans</b></span></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="#programme">Découvrir le programme</a>
+        <a class="btn btn-ghost" href="#galerie">Voir la vidéo</a>
+      </div>
+    </div>
+    <div class="arch-wrap" style="position:relative">
+      <div class="arch"><img src="media/portrait.jpg" alt="Portrait de Baye Mor Leye en costume bleu aux couleurs de l’ISI" fetchpriority="high"></div>
+      <div class="logo-chip"><img src="media/logo.jpg" alt="Logo ISI Renaissance : Ensemble, faisons entrer l’ISI dans une nouvelle ère"></div>
+    </div>
+  </div>
+</div>
+<div class="marquee" aria-label="Réveiller les ambitions, cultiver l’excellence, révéler les talents. Votez ISI Renaissance."><div class="track" aria-hidden="true"><span>Réveiller les ambitions</span><span>Cultiver l’excellence</span><span>Révéler les talents</span><span>Votez ISI Renaissance</span><span>Réveiller les ambitions</span><span>Cultiver l’excellence</span><span>Révéler les talents</span><span>Votez ISI Renaissance</span></div></div>
+
+<!-- PROFIL -->
+<section class="profil" id="profil">
+  <div class="wrap grid">
+    <div class="photo-frame">
+      <img src="media/groupe5.jpg" alt="Baye Mor Leye entouré de quatre étudiants de l’ISI">
+      <div class="badge">Licence 2 · Génie Logiciel<br>Institut Supérieur d’Informatique</div>
+    </div>
+    <div>
+      <div class="eyebrow">Qui suis-je ?</div>
+      <h2 class="display">Servir, avant <span style="color:var(--accent)">tout</span></h2>
+      <p class="big">Je suis Baye Mor Leye, étudiant en deuxième année de Licence en Génie Logiciel à l’Institut Supérieur d’Informatique, entrepreneur et jeune engagé dans le mouvement associatif.</p>
+      <p>Mon parcours est avant tout celui d’un jeune animé par la volonté de servir. De mes premières responsabilités dans les clubs scolaires à mes engagements dans les organisations estudiantines, j’ai toujours eu cette conviction : le leadership prend tout son sens lorsqu’il est mis au service des autres.</p>
+      <p>Mon attachement à l’ISI est particulier. C’est mon établissement, ma communauté et un cadre dans lequel je souhaite pleinement m’investir. Je crois profondément en son potentiel et je pense que nous pouvons faire davantage pour améliorer notre vie estudiantine, renforcer l’animation pédagogique et promouvoir l’excellence.</p>
+      <p>Je ne prétends pas avoir toutes les réponses, mais je connais la valeur de l’engagement, du travail collectif et de la persévérance.</p>
+      <div class="chips"><span class="chip">Étudiant en Génie Logiciel</span><span class="chip">Entrepreneur</span><span class="chip">Engagé dans le milieu associatif</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section class="parcours" id="parcours">
+  <div class="wrap">
+    <div class="eyebrow">Son parcours d’engagement</div>
+    <h2 class="sec-title display">Des clubs scolaires à la <span style="color:var(--accent)">présidence</span></h2>
+    <p class="lead" style="margin-top:16px">« Servir une communauté demande de la proximité, de la disponibilité et la volonté de transformer les idées en actions. »</p>
+    <ol class="tl">
+      <li><div class="what">Premières responsabilités</div><div class="where">Clubs scolaires</div><div class="org">Le début d’un engagement au service des autres.</div></li>
+      <li><div class="what">Ancien vice-président</div><div class="where">CEEKM Nord</div><div class="org">Coordination des Élèves et Étudiants de Keur Massar.</div></li>
+      <li><div class="what">Président</div><div class="where">CEEKM Sud</div><div class="org">Coordination des Élèves et Étudiants de Keur Massar Sud.</div></li>
+      <li><div class="what">Responsable de la communication</div><div class="where">FEEKM</div><div class="org">Communication de la fédération des élèves et étudiants.</div></li>
+      <li><div class="what">Vice-président de la Commission des relations extérieures</div><div class="where">AMEA · ISI</div><div class="org">Au cœur de l’amicale de l’ISI.</div></li>
+      <li class="now"><div class="what">Fondateur</div><div class="where">BM Company</div><div class="org">L’esprit d’entreprise, au quotidien.</div></li>
+    </ol>
+    <figure class="band-photo" style="margin-inline:0">
+      <img src="media/groupe8.jpg" alt="Baye Mor Leye et sept étudiants de l’ISI en uniforme bleu">
+      <figcaption>Une équipe, une même ambition pour l’ISI.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision" id="vision">
+  <div class="wrap">
+    <div class="vision-head">
+      <div>
+        <div class="eyebrow">Notre vision</div>
+        <h2 class="sec-title display" style="margin-top:12px">Une école où chaque étudiant <em>réussit, s’épanouit</em> et se révèle</h2>
+        <p class="lead" style="margin-top:20px">L’ISI forme d’excellents informaticiens, mais l’école ne le fait pas assez savoir. Pour les deux ans de ce mandat, nous voulons que les entreprises, les lycées et le public la reconnaissent enfin à sa juste valeur.</p>
+      </div>
+      <img src="media/campus.jpg" alt="Façade du campus ISI de Keur Massar">
+    </div>
+    <div class="pillars">
+      <div class="pillar"><h3>Réussir</h3><p>Une école où l’excellence est une habitude.</p>
+        <ul><li>Révisions encadrées avant chaque examen</li><li>Rendez-vous de l’excellence</li><li>Un parrain pour chaque étudiant</li><li>Clubs de leadership, d’informatique, de gestion et d’anglais</li></ul></div>
+      <div class="pillar"><h3>S’épanouir</h3><p>Bien apprendre, et aimer vivre à l’ISI.</p>
+        <ul><li>Un cadre d’étude adéquat et un vrai soutien social</li><li>Une amicale qui écoute et défend les droits des étudiants</li><li>Sport, culture, cinéma et convivialité</li><li>Des liens durables avec les anciens</li></ul></div>
+      <div class="pillar"><h3>Rayonner</h3><p>Une école qui se voit et se vit par la pratique.</p>
+        <ul><li>Hackathons, concours et conférences</li><li>Excursions en entreprise, voyage d’études, forum des métiers</li><li>Partenariats et stages</li><li>Une plateforme numérique à la hauteur des étudiants</li></ul></div>
+    </div>
+    <div class="mission">
+      <div><h4>Notre mission</h4><p>L’AMEA a pour mission de créer, faciliter et défendre les conditions favorables à la réussite académique, sociale et professionnelle de chaque étudiant de l’ISI.</p></div>
+      <div><h4>Notre conviction</h4><p>L’animation, l’accompagnement pédagogique et le suivi social sont indissociables. Ce programme propose des actions concrètes et réalisables.</p></div>
+    </div>
+    <div class="slogan">Réveiller les <span>ambitions</span>, cultiver l’<span>excellence</span>, révéler les <span>talents</span>.</div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section class="programme" id="programme">
+  <div class="wrap">
+    <div class="prog-head">
+      <div>
+        <div class="eyebrow">Programme ISI ÉMERGENCE</div>
+        <h2 class="sec-title display">Huit axes pour <span style="color:var(--accent)">l’ISI</span></h2>
+        <p class="lead" style="margin-top:14px">Chaque axe comprend un objectif, des piliers, des activités concrètes, parfois une activité phare, et des résultats attendus.</p>
+      </div>
+      <a class="btn btn-solid" href="https://drive.google.com/file/d/17QyKZHZ4ZnGHzxuV9jp3uslDu7eG3xtB/view?usp=sharing" target="_blank" rel="noopener">Lire le programme en PDF ↗</a>
+    </div>
+    <div class="ambitions">
+      <div class="amb"><b>L’excellence académique</b><span>Faire de la réussite la priorité du mandat.</span><small>Axes 1 · 3</small></div>
+      <div class="amb"><b>L’épanouissement estudiantin</b><span>Un cadre de vie adéquat, une voix forte, une communauté soudée.</span><small>Axes 4 · 6 · 7</small></div>
+      <div class="amb"><b>Le rayonnement de l’ISI</b><span>Une école de référence, animée toute l’année.</span><small>Axes 2 · 5 · 8</small></div>
+    </div>
+    <div class="axes">
+      <div class="tabs" role="tablist" aria-label="Les huit axes" id="tabs"></div>
+      <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPS FORTS -->
+<section class="forts" id="temps-forts">
+  <div class="wrap">
+    <div class="eyebrow">Au fil de l’année</div>
+    <h2 class="sec-title display">Les <span style="color:var(--accent)">temps forts</span> du mandat</h2>
+    <p class="lead" style="margin-top:14px">Des rendez-vous que chaque étudiant attendra, de la première année aux anciens.</p>
+    <div class="cards">
+      <div class="card star"><div class="when">Chaque semestre</div><h3>Journée de l’excellence</h3><p>Dîner de gala, remise de prix aux meilleurs de chaque promotion et prestations d’étudiants : sketch, slam, poésie, chants, danse.</p></div>
+      <div class="card star"><div class="when">Janvier – Juin</div><h3>Hackathon de l’ISI</h3><p>En deux temps : conception des prototypes, puis présentation devant un jury de professionnels et remise des prix.</p></div>
+      <div class="card star"><div class="when">Mars</div><h3>Les 48h de la femme</h3><p>Deux jours pour valoriser la femme à l’ISI, avec un accent particulier sur l’aspect culturel.</p></div>
+      <div class="card star"><div class="when">Fin du 1er semestre</div><h3>Soirée culturelle</h3><p>Un grand rendez-vous ouvert à tous pour mettre à l’honneur les talents et les cultures de l’ISI.</p></div>
+      <div class="card"><div class="when">Toute l’année</div><h3>Rendez-vous de l’excellence</h3><p>Conférences pédagogiques, concours de culture générale et de compétences techniques, retours d’expérience.</p></div>
+      <div class="card"><div class="when">Chaque année</div><h3>Concours d’éloquence</h3><p>Ouvert à tous les étudiants, avec un jury et des prix, organisé avec le club leadership.</p></div>
+      <div class="card"><div class="when">Chaque année</div><h3>Programme Jeunes Leaders</h3><p>Formation continue en leadership, prise de parole, gestion de projets et gestion associative.</p></div>
+      <div class="card"><div class="when">Chaque année</div><h3>Journée de don de sang</h3><p>Avec les structures sanitaires : un acte citoyen et solidaire pour toute la communauté de l’ISI.</p></div>
+      <div class="card"><div class="when">Avec les anciens</div><h3>Soirée des retrouvailles</h3><p>Un événement annuel qui réunit étudiants, anciens et administration, toutes promotions confondues.</p></div>
+      <div class="card"><div class="when">Chaque année</div><h3>Foire entrepreneuriale</h3><p>Une vitrine pour les étudiants entrepreneurs et porteurs de projets : produits, services, idées.</p></div>
+      <div class="card"><div class="when">Chaque année</div><h3>Forum des métiers</h3><p>Des anciens et des responsables d’entreprise racontent leur parcours et les compétences recherchées.</p></div>
+      <div class="card"><div class="when">Lycées et salons</div><h3>Campagne de présentation de l’ISI</h3><p>Des interventions portées par les étudiants eux-mêmes, dans les lycées et les salons d’orientation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENTS -->
+<section id="engagements">
+  <div class="wrap">
+    <div class="eyebrow">Gouvernance</div>
+    <h2 class="sec-title display">Six réformes, une <span style="color:var(--accent)">amicale transparente</span></h2>
+    <div class="eng-grid">
+      <ol class="reformes">
+        <li><span class="no">1</span><div><b>Accompagnement</b><span>Un système permanent de suivi et d’orientation des étudiants.</span></div></li>
+        <li><span class="no">2</span><div><b>Information</b><span>Examens, concours, bourses, stages et opportunités diffusés rapidement sur la plateforme de l’AMEA.</span></div></li>
+        <li><span class="no">3</span><div><b>Mérite</b><span>La Journée de l’excellence, rendez-vous incontournable du mandat.</span></div></li>
+        <li><span class="no">4</span><div><b>Numérique</b><span>Une communication et des services modernisés grâce aux outils numériques.</span></div></li>
+        <li><span class="no">5</span><div><b>Partenariats</b><span>Une cellule chargée de développer des partenariats utiles aux étudiants.</span></div></li>
+        <li><span class="no">6</span><div><b>Participation</b><span>Plus de place pour les étudiants, les jeunes filles, les responsables de clubs et les délégués, avec un représentant des délégués au bureau.</span></div></li>
+      </ol>
+      <div class="trans">
+        <h3>Rendre compte <span>chaque trimestre</span></h3>
+        <p>Pendant ces deux ans, l’amicale s’engage à une transparence complète envers les étudiants.</p>
+        <ul>
+          <li>Un bilan présenté aux étudiants chaque trimestre : actions menées, résultats obtenus, suite donnée aux demandes</li>
+          <li>Des comptes rendus des rencontres avec l’administration et un calendrier des activités accessibles à tous</li>
+          <li>Un bureau aux rôles clairs, des commissions par thème et une assemblée générale pour valider le bilan</li>
+          <li>Un dossier de passation pour que le prochain bureau reparte de l’acquis</li>
+          <li>Un responsable et des indicateurs de suivi pour chacun des huit axes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉDIAS -->
+<section class="media" id="galerie">
+  <div class="wrap">
+    <div class="eyebrow">Campagne</div>
+    <h2 class="sec-title display">La campagne en <span style="color:var(--sky)">images</span></h2>
+    <div class="videos">
+      <figure class="pre-t" style="margin:0"><div class="phone"><video controls playsinline preload="metadata" poster="media/annonce_poster.jpg"><source src="media/annonce.mp4" type="video/mp4"></video></div><figcaption>La vidéo d’annonce</figcaption></figure>
+      <figure style="margin:0"><div class="phone"><video controls playsinline preload="metadata" poster="media/film_poster.jpg"><source src="media/film.mp4" type="video/mp4"></video></div><figcaption>Le film de campagne</figcaption></figure>
+      <div class="txt">
+        <h3 class="display" style="font-size:clamp(30px,4vw,48px)">Deux films, une même ambition</h3>
+        <p style="font-size:20px;margin-top:16px">La candidature de Baye Mor Leye et de la liste ISI Renaissance en images : l’annonce en quarante secondes, puis le film de campagne avec l’équipe.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><button class="btn btn-primary" id="copy">Copier le lien du site</button><a class="btn btn-ghost" href="#vote">Je vote ISI Renaissance</a></div>
+      </div>
+    </div>
+    <h3 class="gal-title display">Les affiches</h3>
+    <div class="gallery" id="gallery">
+      <button class="wide" data-src="media/bache-1.jpg" aria-label="Agrandir la bâche de campagne"><img src="media/bache-1.jpg" alt="Bâche de campagne ISI Renaissance, Baye Mor Leye"></button>
+      <button data-src="media/affiche-1.jpg"><img src="media/affiche-1.jpg" alt="Affiche 1 : Baye Mor Leye, candidat à la présidence de l’AMEA"></button>
+      <button data-src="media/affiche-2.jpg"><img src="media/affiche-2.jpg" alt="Affiche 2 : Baye Mor Leye"></button>
+      <button data-src="media/affiche-3.jpg"><img src="media/affiche-3.jpg" alt="Affiche 3 : les 8 axes du programme"></button>
+      <button data-src="media/affiche-4.jpg"><img src="media/affiche-4.jpg" alt="Affiche 4 : qui est Baye Mor Leye"></button>
+      <button data-src="media/affiche-5.jpg"><img src="media/affiche-5.jpg" alt="Affiche 5 : notre vision"></button>
+      <button class="wide" data-src="media/affiche-6.jpg"><img src="media/affiche-6.jpg" alt="Affiche 6 : Baye Mor Leye et son équipe"></button>
+    </div>
+  </div>
+</section>
+
+<!-- VOTE -->
+<section class="vote" id="vote">
+  <div class="wrap">
+    <div class="logo"><img src="media/logo.jpg" alt="Logo ISI Renaissance"></div>
+    <div class="eyebrow">Élections de l’AMEA · Décembre 2026</div>
+    <h2 class="display"><span>Votez</span>ISI Renaissance</h2>
+    <p>Ensemble, faisons entrer l’ISI dans une nouvelle ère. Votre voix compte.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://drive.google.com/file/d/17QyKZHZ4ZnGHzxuV9jp3uslDu7eG3xtB/view?usp=sharing" target="_blank" rel="noopener">Lire le programme ↗</a>
+      <button class="btn btn-ghost" id="copy2">Partager le site</button>
+    </div>
+    <div class="wa" id="rejoindre">
+      <img src="media/whatsapp_qr.jpg" alt="QR code du groupe WhatsApp ISI Renaissance">
+      <div>
+        <div class="eyebrow" style="color:#1FA855">Rejoignez le mouvement</div>
+        <h3 style="margin-top:8px">Notre groupe <span>WhatsApp</span></h3>
+        <p>Scannez le code avec la caméra de WhatsApp, ou touchez le bouton, pour rejoindre le groupe ISI Renaissance.</p>
+        <a class="btn btn-wa" href="https://chat.whatsapp.com/B6L2f86HsFfBWv12M17Awi" target="_blank" rel="noopener">Rejoindre le groupe ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Liste ISI Renaissance · Baye Mor Leye, candidat à la présidence de l’AMEA</span><span>Réveiller les ambitions, cultiver l’excellence, révéler les talents.</span></div></footer>
+
+<dialog class="lb" id="lb"><button aria-label="Fermer">×</button><img alt=""></dialog>
+<div class="toast" id="toast" role="status">Lien copié</div>
+
+<script>
+const AXES=[
+{n:1,t:"Excellence et réussite pédagogique",k:"Excellence académique",obj:"Placer la réussite au cœur de l’action de l’AMEA : une année bien structurée, des révisions encadrées avant chaque examen et un accompagnement pour chaque étudiant, en lien avec la commission pédagogique.",
+ table:{h:["Période","Objectif","Au programme"],r:[["Janvier – Mars","Mise à niveau","Génies en herbe, hackathon (partie 1), challenge entrepreneurial. Révisions encadrées pour l’examen du semestre 1."],["Avril – Juin","Approfondissement","Formation leadership et communication, excursions en entreprise, hackathon (partie 2)."],["Juillet","Préparation intensive","Révisions ciblées pour les examens finaux et le BTS."]]},
+ p:[["Révisions encadrées et accompagnement",["Séances de renforcement avant chaque examen","Groupes de révision par niveau et par filière","Suivi individualisé des résultats pour repérer tôt les étudiants en difficulté","Cours de soutien entre étudiants, avec les avancés et les anciens"]],
+    ["Génies en herbe : excellence linguistique",["Anglais TECH : compétition d’anglais technique pour les informaticiens","Business English : challenge pour les étudiants en gestion","Quiz de culture générale et informatique, une fois par semestre"]],
+    ["Culture du mérite",["Journée de l’excellence : prix et distinctions, dîner de gala avec prestations d’étudiants, critères publiés à l’avance","Prix spécial du jury pour un parcours inspirant","Portraits de modèles de réussite, badges d’assiduité et de mérite"]],
+    ["Accès à la documentation",["Fonds documentaire numérique : annales, cours et ressources","Archivage des mémoires et projets des étudiants de l’ISI"]]],
+ f:["Les Rendez-vous de l’excellence","Des rencontres pédagogiques régulières, ouvertes à tous : conférences avec des professionnels, concours de culture générale et de compétences techniques, retours d’expérience d’étudiants et d’anciens."],
+ r:["Des résultats améliorés aux examens","Une baisse du taux d’échec grâce à un suivi personnalisé","Un mentorat et un parrainage actifs dans chaque promotion","Une Journée de l’excellence attendue chaque année"]},
+{n:2,t:"Animation tech et innovation",k:"Rayonnement de l’ISI",obj:"Une école d’informatique doit se voir et se vivre par la pratique. Des rendez-vous réguliers où les étudiants construisent, concourent et se montrent.",
+ table:{h:["Action","Contenu","Rythme"],r:[["Concours de programmation","Challenges d’algorithmique et de code, par niveau","Chaque trimestre"],["Portes ouvertes des projets","Exposition des projets devant les professionnels et futurs étudiants","Une fois par an"],["Conférences et masterclass","IA, cybersécurité, web et mobile, réseaux","Une par trimestre"],["Ateliers pratiques","Initiation à un outil ou un langage, animée par des étudiants avancés ou des anciens","Chaque mois ou tous les deux mois"],["72h de l’ISI","Rendez-vous avec les autres ISI, poursuivi et renforcé","Une fois par an"],["Journée d’intégration","Accueil des nouveaux étudiants","À chaque rentrée"],["Débats","Sujets d’actualité et de société, pour apprendre à argumenter","Chaque mois"]]},
+ p:[["Entrepreneuriat et innovation",["Foire entrepreneuriale de l’ISI : une grande vitrine pour les étudiants entrepreneurs et porteurs de projets, pour échanger, collaborer et créer des partenariats","Bootcamp numérique : outils numériques, bureautique et intelligence artificielle appliquée aux études"]]],
+ f:["Hackathon de l’ISI en deux temps","Partie 1 (janvier – mars) : conception, brainstorming et prototypes par des équipes multidisciplinaires. Partie 2 (avril – juin) : finalisation, présentation devant un jury de professionnels et remise des prix."],
+ r:["Chaque mois, une occasion de pratiquer et de rencontrer des professionnels","Un hackathon et un challenge entrepreneurial installés au calendrier","Des étudiants formés aux outils numériques et à l’IA"]},
+{n:3,t:"Clubs et leadership",k:"Excellence académique",obj:"Donner à chaque étudiant un cadre pour apprendre ensemble, prendre des responsabilités et découvrir ses talents.",
+ table:{h:["Club","Ce qu’il fait"],r:[["Club informatique","Projets collectifs, entraînement aux concours de code, préparation des hackathons"],["Club leadership","Prise de parole, gestion d’équipe, organisation d’événements, formations pratiques"],["Club gestion","Gestion de projet, de budget et d’équipe"],["Club anglais","Pratique de l’anglais à l’oral et à l’écrit, ateliers de conversation"]]},
+ p:[["Comment les clubs fonctionnent",["Un responsable et un adjoint par club, avec un plan d’activités simple","Un appui de l’amicale : salle, communication, parfois un budget","Un bilan par semestre et une présentation des clubs à chaque rentrée"]],
+    ["Des formations très pratiques",["Leadership et communication, dont une formation dédiée aux étudiants en gestion (avril – juin)","Prise de parole en public, avec retours","Gestion : monter un petit projet, un budget, un plan d’action","Anglais, soft skills, CV, lettre de motivation et bureautique"]]],
+ f:["Concours d’éloquence et Programme Jeunes Leaders","Une édition annuelle du concours d’éloquence, ouverte à tous avec jury et prix. Un parcours continu en leadership, prise de parole, gestion de projets et gestion associative pour les étudiants les plus engagés."],
+ r:["Des clubs actifs qui donnent une place à chaque étudiant","Une promotion de Jeunes Leaders formée chaque année","Une nouvelle génération prête à porter la relève de l’amicale"]},
+{n:4,t:"Cadre de vie et volet social",k:"Épanouissement estudiantin",obj:"On ne peut pas demander l’excellence à un étudiant sans travailler sur les conditions qui lui permettent de réussir : cadre d’étude, soutien social, santé et environnement.",
+ p:[["Un cadre d’enseignement sain et salubre",["Recenser avec les étudiants les besoins (salles, équipements, connexion, propreté) et les porter auprès de l’administration, avec un suivi","Respect des règles d’hygiène et signalement rapide des problèmes"]],
+    ["Solidarité et appui social",["Une commission sociale renforcée, à l’écoute, qui coordonne l’aide et prévient l’abandon","Accueil et appui adaptés pour les étudiants en situation de handicap ou malades"]],
+    ["Santé et bien-être",["Consultations gratuites et dons de sang, en lien avec la Croix-Rouge","Webinaires sur la nutrition, l’activité physique et la prévention"]]],
+ f:["Journée de don de sang","Organisée à l’ISI avec les structures sanitaires compétentes, pour sensibiliser étudiants, enseignants et personnel : une journée sous le signe de l’engagement, du partage et de la préservation de la vie."],
+ r:["Des étudiants qui étudient dans de bonnes conditions","Moins de décrochage lié à des difficultés sociales","Une cellule d’écoute accessible et un campus plus propre"]},
+{n:5,t:"Ouverture pro et insertion",k:"Rayonnement de l’ISI",obj:"Accompagner les étudiants au-delà de la réussite académique jusqu’à leur insertion, grâce à un réseau de partenaires solide et à des occasions de voir le métier de près.",
+ p:[["Excursions et découverte du terrain",["Excursions en entreprise : entreprises du numérique, centres de données, opérateurs, au moins une par semestre","Sortie de cohésion en fin d’année","Visites d’autres écoles et universités"]],
+    ["Découverte des métiers et networking",["Forum annuel des métiers et rencontres avec les anciens et les professionnels","Ateliers CV, entretien et profil en ligne","Répertoire des opportunités : stages, emplois, concours, bourses, voyages","Pôle emploi et formation"]],
+    ["Partenariats, bourses et égalité des chances",["Conventions avec les entreprises pour stages, emplois et parrainages","Ateliers d’entrepreneuriat","Attention particulière aux étudiants en difficulté, aux jeunes filles et aux personnes en situation de handicap"]]],
+ r:["Plus de stages et d’opportunités","Un répertoire actif des opportunités professionnelles et académiques","Aucun étudiant méritant laissé sans accompagnement faute de moyens","Un réseau élargi de partenaires autour de l’amicale"]},
+{n:6,t:"La voix des étudiants",k:"Épanouissement estudiantin",obj:"L’amicale est d’abord l’interlocutrice des étudiants face à l’administration. Nous portons leurs demandes de façon claire, organisée et suivie.",
+ p:[["Écouter les étudiants",["Une permanence hebdomadaire du bureau, à créneau fixe","Un formulaire de réclamations et de suggestions, en ligne et sur papier","Une rencontre mensuelle avec les délégués de chaque promotion"]],
+    ["Dialoguer avec l’administration",["Des rencontres programmées, un ordre du jour préparé avec les étudiants et un compte rendu partagé","Un suivi public des dossiers : reçue, en cours, résolue"]],
+    ["Informer et protéger",["Un guide des droits et des devoirs de l’étudiant","Un appui en cas de difficulté administrative, pédagogique ou financière"]]],
+ f:["Le Dialogue","Un espace de rencontre régulière et ouverte entre étudiants, pour parler de la vie de l’école et des faits de société, et s’entraîner à s’exprimer."],
+ r:["Aucun étudiant ne reste sans réponse","Des demandes portées avec sérieux et suivies publiquement","Des étudiants qui connaissent leurs droits et leurs devoirs"]},
+{n:7,t:"Vie étudiante solidaire",k:"Épanouissement estudiantin",obj:"Bâtir une école où l’on s’entraide, de la première année jusqu’aux anciens, avec une place forte pour la culture.",
+ p:[["Accueil et convivialité",["Journée d’intégration, guide de survie de l’ISI et parrainage de chaque nouveau","Repas partagés, dont un ndogou collectif pendant le Ramadan","Séances de cinéma à l’ISI, suivies d’un échange","Journées de cohésion et activités après les examens","Soirée de levée de fonds pour les actions sociales (fonds d’urgence)"]],
+    ["Le réseau des anciens",["Annuaire des anciens, rencontres régulières, offres de stage et d’emploi partagées","Une soirée des retrouvailles entre toutes les promotions"]],
+    ["Sport et culture",["Tournois inter-classes et inter-filières (handball, football) et journée sportive de fin d’année","Journée culturelle de l’ISI : tenues, musique, danse, gastronomie, talents","Soirée culturelle de fin de premier semestre, ouverte à tous","Bien-être et équilibre entre études et vie personnelle"]]],
+ f:["Les 48h de la femme","Un programme de deux jours en mars, consacré à la valorisation de la femme à l’ISI, avec un accent particulier sur l’aspect culturel."],
+ r:["Une communauté soudée, où les anciens restent liés à l’école","Un calendrier sportif et culturel fédérateur pour toutes les promotions"]},
+{n:8,t:"Image, rayonnement et numérique",k:"Rayonnement de l’ISI",obj:"L’ISI est une excellente école, mais trop peu de gens le savent. Nous mettons en avant ce que font ses étudiants, avec des outils numériques modernes.",
+ p:[["Une communication professionnelle",["Pages officielles de l’amicale, affiches et vidéos de qualité, calendrier public des activités","Portraits d’étudiants et d’anciens pour inspirer et attirer"]],
+    ["Une plateforme numérique de l’AMEA",["Un espace en ligne qui centralise calendrier, examens, concours, bourses, stages et offres d’emploi","Une vitrine des projets des étudiants, avec leurs réalisations et distinctions"]],
+    ["Rayonnement externe",["Hackathons, concours de code et débats avec d’autres établissements"]]],
+ f:["Campagne de présentation de l’ISI","Des interventions dans les lycées et une présence aux salons d’orientation, portées par les étudiants de l’ISI eux-mêmes."],
+ r:["Une école mieux connue des lycéens, des entreprises et du public","Une plateforme AMEA active et régulièrement mise à jour"]}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+function show(i,focus){
+  const a=AXES[i];
+  [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+  let h=`<div class="kicker">Axe ${a.n} · ${esc(a.k)}</div><h3>${esc(a.t)}</h3><p class="obj">${esc(a.obj)}</p>`;
+  if(a.table){h+=`<div class="tbl"><table><thead><tr>${a.table.h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${a.table.r.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  h+=`<h4>Les piliers</h4>`+a.p.map(p=>`<div class="pil"><h5>${esc(p[0])}</h5><ul>${p[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  if(a.f)h+=`<div class="flag"><b>★ Activité phare</b><strong>${esc(a.f[0])}</strong><p>${esc(a.f[1])}</p></div>`;
+  h+=`<h4>Résultats attendus</h4><ul class="res">${a.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  panel.innerHTML=h;
+  panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap');
+  panel.querySelectorAll('.pil,.flag,.res li').forEach((e,k)=>e.style.animationDelay=(0.06*k)+'s');
+  if(focus)tabs.children[i].focus();
+}
+AXES.forEach((a,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.innerHTML=`<span class="n">${a.n}</span><span>${esc(a.t)}</span>`;b.onclick=()=>show(i);
+  b.onkeydown=e=>{let j=i;if(e.key==='ArrowDown'||e.key==='ArrowRight')j=(i+1)%8;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')j=(i+7)%8;else return;e.preventDefault();show(j,true)};tabs.appendChild(b)});
+show(0);
+// menu
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+// lightbox
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.getElementById('gallery').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;lbi.src=b.dataset.src;lbi.alt=b.querySelector('img').alt;lb.showModal?lb.showModal():lb.setAttribute('open','')});
+lb.querySelector('button').onclick=()=>lb.close?lb.close():lb.removeAttribute('open');
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+// copy link
+const toast=document.getElementById('toast');
+function note(t){toast.textContent=t;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2200)}
+async function copy(){const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);note('Lien copié')}catch(e){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');note('Lien copié')}catch(_){note(u)}t.remove()}}
+
+// animations
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar=document.getElementById('bar'),hdr=document.getElementById('hdr');
+const links=[...menu.querySelectorAll('a:not(.cta)')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const archImg=document.querySelector('.arch img');
+let tick=false;
+function onScroll(){
+  const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?y/max:0)+')';
+  hdr.classList.toggle('scrolled',y>20);
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*0.4)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+  if(!reduce&&archImg&&y<innerHeight)archImg.style.translate='0 '+(y*0.08)+'px';
+  tick=false;
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+if(!reduce&&'IntersectionObserver' in window){
+  const sel='.profil .eyebrow,.profil h2,.profil p,.profil .chips,.photo-frame,.parcours .eyebrow,.parcours .sec-title,.parcours .lead,.tl li,.band-photo,.vision .eyebrow,.vision .sec-title,.vision .lead,.vision-head img,.pillar,.mission>div,.slogan,.prog-head>*,.amb,.axes,.forts .eyebrow,.forts .sec-title,.forts .lead,.card,#engagements .eyebrow,#engagements .sec-title,.reformes li,.trans,.media .eyebrow,.media .sec-title,.videos figure,.videos .txt,.gal-title,.gallery button,.vote .logo,.vote .eyebrow,.vote h2,.vote>.wrap>p,.vote .actions,.wa';
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll(sel).forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<innerHeight*0.92)return;
+    const sib=[...el.parentElement.children].filter(c=>c.matches(sel));const i=Math.max(0,sib.indexOf(el));
+    el.style.setProperty('--rd',Math.min(i,6)*0.09+'s');
+    el.classList.add('pre');io.observe(el);
+  });
+  setTimeout(()=>document.querySelectorAll('.pre:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*1.2)el.classList.add('in')}),2500);
+  // slogan
+  const sl=document.querySelector('.slogan');if(sl)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){sl.classList.add('in');o.disconnect()}}),{threshold:.5}).observe(sl);
+  // tilt on hero portrait
+  const arch=document.querySelector('.arch-wrap');
+  if(arch&&matchMedia('(hover:hover)').matches)arch.addEventListener('mousemove',e=>{const r=arch.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;arch.style.transform=`perspective(900px) rotateY(${x*6}deg) rotateX(${-y*5}deg)`});
+  if(arch)arch.addEventListener('mouseleave',()=>arch.style.transform='');
+  if(arch)arch.style.transition='transform .4s ease-out';
+}else{document.querySelector('.slogan')?.classList.add('in')}
+document.getElementById('copy').onclick=copy;document.getElementById('copy2').onclick=copy;
+</script>
+
+</body></html>
